@@ -21,7 +21,7 @@ individually below.
 | `qrcode`                |            1.5.4 | MIT               |
 | `react`                 |           19.2.7 | MIT               |
 | `react-dom`             |           19.2.7 | MIT               |
-| `react-router`          |            8.3.0 | MIT               |
+| `react-router`          |            8.5.1 | MIT               |
 | `@axe-core/playwright`  |           4.12.1 | MPL-2.0           |
 | `@playwright/test`      |           1.61.1 | Apache-2.0        |
 | `@types/node`           |          24.13.2 | MIT               |
@@ -34,7 +34,7 @@ individually below.
 | `prettier`              |            3.9.4 | MIT               |
 | `supabase`              |          2.109.1 | MIT               |
 | `typescript`            |            6.0.3 | Apache-2.0        |
-| `vite`                  |            8.1.3 | MIT               |
+| `vite`                  |            8.1.7 | MIT               |
 | `wrangler`              |          4.110.0 | MIT OR Apache-2.0 |
 
 Supabase Edge Functions also import `@supabase/supabase-js` through versioned
