@@ -65,10 +65,6 @@ reviewed compile-time channel rather than a teacher-machine override.
 Do not put a pairing ticket, capability, Admin token, API key, or service-role
 key in either value.
 
-The complete fixed-Gateway, Store delivery, five-minute manual recovery-code TTL
-and activation gate is documented in
-`../docs/PHASE7_29C_SIGNED_PRESENTER_ACTIVATION.md`.
-
 ## Gate status
 
 Source is retained in the canonical GitHub repository for cross-platform review
@@ -166,9 +162,7 @@ launch creates a fresh identity and requires fresh pairing.
 The Direct EXE and anonymous update feed are retained only for historical
 development and regression testing. They must not be published, linked or
 distributed for version 1. The Store documentation in
-[`store/README.md`](store/README.md) and
-[`../docs/PRESENTER_BRIDGE_MICROSOFT_STORE_SUBMISSION.md`](../docs/PRESENTER_BRIDGE_MICROSOFT_STORE_SUBMISSION.md)
-is authoritative for production distribution.
+[`store/README.md`](store/README.md) is authoritative for production distribution.
 
 The signed per-user Velopack installer starts the bridge after installation and
 creates `Startup,StartMenuRoot` shortcuts. Windows sign-in then starts the tray

@@ -49,16 +49,16 @@ flowchart TB
     Worker --> R2
 ```
 
-| 区分                 | 採用スタック                                                       | 役割                           |
-| --------------------- | ---------------------------------------------------------------- | ---------------------------------------- |
-| **フロントエンド**          | React 19 · TypeScript 6 · Vite 8 · React Router 8                | 教員画面、学生画面、画面共有ディスプレイ、講義後アーカイブ、デモ画面 |
-| **認証・認可**          | Supabase Auth · Google OAuth · TOTP AAL2                         | ユーザー認証、セッション管理、教員本人確認   |
-| **データベース**              | Supabase PostgreSQL · RPC · RLS · Realtime                       | 講義状態、所有権、状態同期・バージョン管理、監査      |
-| **バックエンド** | Supabase Edge Functions · Deno                                   | 管理操作、AI認可、外部API連携            |
-| **PDF配信**         | Cloudflare Workers · Private R2 · PDF.js                         | PDF検証、公開、Range配信、アーカイブ        |
-| **AI**                | OpenAI Realtime / OpenAI Responses API · PubMed · Crossref · OpenAlex | 字幕、分析、要約、根拠付き回答           |
-| **PowerPoint連携**         | Node.js Publisher · .NET/C# bridge                               | PDF公開の復旧経路とPowerPoint連携        |
-| **品質保証**           | Playwright · axe-core · pgTAP · oxlint · Prettier                |  ブラウザ動作、データベーステスト、アクセシビリティ、コード品質   |
+| 区分               | 採用スタック                                                          | 役割                                                                 |
+| ------------------ | --------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| **フロントエンド** | React 19 · TypeScript 6 · Vite 8 · React Router 8                     | 教員画面、学生画面、画面共有ディスプレイ、講義後アーカイブ、デモ画面 |
+| **認証・認可**     | Supabase Auth · Google OAuth · TOTP AAL2                              | ユーザー認証、セッション管理、教員本人確認                           |
+| **データベース**   | Supabase PostgreSQL · RPC · RLS · Realtime                            | 講義状態、所有権、状態同期・バージョン管理、監査                     |
+| **バックエンド**   | Supabase Edge Functions · Deno                                        | 管理操作、AI認可、外部API連携                                        |
+| **PDF配信**        | Cloudflare Workers · Private R2 · PDF.js                              | PDF検証、公開、Range配信、アーカイブ                                 |
+| **AI**             | OpenAI Realtime / OpenAI Responses API · PubMed · Crossref · OpenAlex | 字幕、分析、要約、根拠付き回答                                       |
+| **PowerPoint連携** | Node.js Publisher · .NET/C# bridge                                    | PDF公開の復旧経路とPowerPoint連携                                    |
+| **品質保証**       | Playwright · axe-core · pgTAP · oxlint · Prettier                     | ブラウザ動作、データベーステスト、アクセシビリティ、コード品質       |
 
 ## リポジトリ構成
 
@@ -72,9 +72,10 @@ flowchart TB
 ├─ cloudflare/           PDF / Archive Worker、Presenter Gateway
 ├─ publisher/            Local PDF Publisher
 ├─ presenter-bridge/     Windows PowerPoint integration source
-├─ e2e/                  Demo / Local Supabase Playwright E2E
-├─ scripts/              品質、負荷、セキュリティ、リリース検証
-└─ docs/                 アーキテクチャ、セキュリティ、運用資料
+├─ tests/                単体テスト、データベース競合テスト
+├─ e2e/                  Playwrightによるデモの主要導線
+├─ scripts/              ビルド・本番設定の補助
+└─ docs/                 アーキテクチャ、データベース、セキュリティ
 ```
 
 COMPASS公式Webとは、アプリケーション、データベース、認証情報、デプロイ先を分離しています。
@@ -88,7 +89,7 @@ npm ci
 npm run dev
 ```
 
-バックエンドやsecretを使わずに主要UXを確認する場合は、`http://127.0.0.1:5173/demo`を開きます。Local SupabaseとCloud workspaceの構築手順は[`docs/CLOUD_DEVELOPMENT.md`](docs/CLOUD_DEVELOPMENT.md)を参照してください。
+バックエンドやsecretを使わずに主要UXを確認する場合は、`http://127.0.0.1:5173/demo`を開きます。データベースを含めて動かす場合はDockerを起動し、`npx supabase start`を実行して、表示された値を`.env.local`に設定します（項目は`.env.local.example`を参照）。
 
 | Route               | Purpose                |
 | ------------------- | ---------------------- |
@@ -101,34 +102,23 @@ npm run dev
 | `/demo`             | 外部サービス非依存     |
 | `/demo/display`     | Demo Classroom Display |
 
-## 品質確認
+## テスト
 
 ```bash
 npm run typecheck
-npm run typecheck:e2e
 npm run lint
-npm run test:ci:nonlive
-npm run build
+npm test            # 単体テスト
+npm run test:e2e    # デモの主要導線（Chromium / WebKit）
+npm run test:db     # RLS、権限、競合（要: npx supabase db start）
 ```
 
-主要なブラウザ体験はChromiumとWebKitで検証します。
-
-```bash
-npm run test:e2e:demo:triple
-npm run test:e2e:local:triple
-```
-
-Local Supabase E2EはPostgreSQL、Auth、RPC、RLS、Edge Functionsを起動し、講義作成、資料公開、学生参加、コメント、投票、Display、AI許可、停止、講義終了をブラウザから確認します。
+Pull Requestでは型チェック、lint、単体テスト、ビルド、E2Eを実行します。データベースとWindowsアプリのテストは、該当するコードを変更したときだけ実行します。
 
 ## ドキュメント
 
-- [`docs/architecture.md`](docs/architecture.md) — システム構成とservice boundary
-- [`docs/SECURITY.md`](docs/SECURITY.md) — 認証、認可、secret、停止条件
-- [`docs/data_policy.md`](docs/data_policy.md) — データ分類、保存、保持、削除
-- [`docs/database_schema.md`](docs/database_schema.md) — DatabaseとRPCの責務
-- [`docs/CI_AND_BROWSER_E2E.md`](docs/CI_AND_BROWSER_E2E.md) — CIと実ブラウザ検証
-- [`docs/CLOUD_DEVELOPMENT.md`](docs/CLOUD_DEVELOPMENT.md) — Cloud / Dev Container setup
-- [`docs/RUNBOOK_INDEX.md`](docs/RUNBOOK_INDEX.md) — 運用手順の索引
+- [`docs/architecture.md`](docs/architecture.md) — システム構成と主要な設計判断
+- [`docs/database_schema.md`](docs/database_schema.md) — テーブルの役割とアクセス制御
+- [`docs/SECURITY.md`](docs/SECURITY.md) — 認証、秘密情報、AI、データの扱い
 
 ## プロジェクトと権利
 

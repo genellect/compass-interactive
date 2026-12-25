@@ -1,0 +1,23 @@
+name: Database
+
+on:
+  pull_request:
+    paths: ['supabase/**', 'tests/db/**', '.github/workflows/database.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Migrations, RLS and concurrency
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npx supabase db start
+      - run: npm run test:db

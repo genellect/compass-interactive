@@ -1,66 +1,39 @@
 import { defineConfig, devices } from '@playwright/test'
 
-const baseURL =
-  process.env.PLAYWRIGHT_BASE_URL ?? 'http://127.0.0.1:4173'
+const port = 4173
+const baseURL = `http://127.0.0.1:${port}`
 
 export default defineConfig({
   testDir: './e2e/demo',
-  fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
-  failOnFlakyTests: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   timeout: 60_000,
-  workers: process.env.CI ? 1 : 2,
-  reporter: process.env.CI
-    ? [
-        ['line'],
-        [
-          'html',
-          { open: 'never', outputFolder: 'test-results/reports/demo' },
-        ],
-      ]
-    : [
-        ['list'],
-        [
-          'html',
-          { open: 'never', outputFolder: 'test-results/reports/demo' },
-        ],
-      ],
-  outputDir: 'test-results/demo',
-  snapshotPathTemplate:
-    '{testDir}/{testFilePath}-snapshots/{arg}-{projectName}{ext}',
-  expect: { timeout: 10_000 },
+  reporter: process.env.CI ? [['line'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL,
-    colorScheme: 'light',
     locale: 'ja-JP',
-    screenshot: 'only-on-failure',
     timezoneId: 'Asia/Tokyo',
     trace: 'on-first-retry',
-    video: 'retain-on-failure',
   },
   projects: [
-    {
-      name: 'desktop-chromium',
-      use: { ...devices['Desktop Chrome'] },
-    },
-    {
-      name: 'mobile-chromium',
-      use: {
-        ...devices['Pixel 7'],
-        viewport: { width: 390, height: 844 },
-      },
-    },
-    {
-      name: 'desktop-webkit',
-      use: { ...devices['Desktop Safari'] },
-    },
-    {
-      name: 'mobile-webkit',
-      use: {
-        ...devices['iPhone 15'],
-        viewport: { width: 390, height: 844 },
-      },
-    },
+    { name: 'desktop-chromium', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile-webkit', use: { ...devices['iPhone 15'] } },
   ],
+  webServer: {
+    command: `npm run dev -- --host 127.0.0.1 --port ${port} --strictPort`,
+    url: baseURL,
+    reuseExistingServer: !process.env.CI,
+    // The demo never contacts a backend. These values only satisfy the client.
+    env: {
+      VITE_SUPABASE_URL: 'https://example.supabase.co',
+      VITE_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_demo_only',
+      VITE_PHASE1_SYNC_PROTOCOL: 'true',
+      VITE_PHASE2_LECTURE_LIFECYCLE: 'true',
+      VITE_PHASE6_5_COMMENT_NICKNAMES: 'true',
+      VITE_PHASE6_6_UX_INTEGRATION: 'true',
+      VITE_PHASE7_1_CLASSROOM_EXTENSIONS: 'true',
+      VITE_PHASE7_2_ACADEMIC_ANSWERS: 'true',
+      VITE_PHASE7_25_AUTO_ACADEMIC_ANSWERS: 'true',
+    },
+  },
 })

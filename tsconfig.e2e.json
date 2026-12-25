@@ -12,9 +12,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": [
-    "e2e/**/*.ts",
-    "playwright.config.ts",
-    "playwright.local.config.ts"
-  ]
+  "include": ["e2e/**/*.ts", "playwright.config.ts"]
 }

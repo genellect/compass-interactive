@@ -1,5 +1,5 @@
 {
-  "name": "COMPASS Interactive Cloud Development",
+  "name": "COMPASS Interactive",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
   "features": {
     "ghcr.io/devcontainers/features/node:1": {
@@ -32,22 +32,11 @@
       "onAutoForward": "notify"
     }
   },
-  "mounts": [
-    "source=compass-interactive-cloud-dev-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
-    "source=compass-interactive-cloud-dev-npm-cache,target=/home/node/.npm,type=volume",
-    "source=compass-interactive-cloud-dev-user-cache,target=/home/node/.cache,type=volume"
-  ],
-  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "postCreateCommand": "npm ci && npx playwright install --with-deps chromium webkit",
   "remoteEnv": {
     "NPM_CONFIG_UPDATE_NOTIFIER": "false"
   },
   "customizations": {
-    "codespaces": {
-      "openFiles": [
-        "docs/CLOUD_DEVELOPMENT.md",
-        "AGENTS.md"
-      ]
-    },
     "vscode": {
       "extensions": [
         "openai.chatgpt",
