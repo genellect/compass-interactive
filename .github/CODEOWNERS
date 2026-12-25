@@ -3,7 +3,6 @@
 
 # Governance, public-source, and repository automation.
 /.github/ @genellect
-/AGENTS.md @genellect
 /CLA.md @genellect
 /CODE_OF_CONDUCT.md @genellect
 /CONTRIBUTING.md @genellect

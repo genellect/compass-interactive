@@ -15,9 +15,7 @@ bootstrap, feed client, update menu and update coordinator at compile time.
 The ordinary `Direct` build remains the compile-time default only to preserve
 historical development and regression coverage. Its EXE and anonymous update
 feed are not public release channels and must not be published, linked or
-distributed. This Store README and
-[`../../docs/PRESENTER_BRIDGE_MICROSOFT_STORE_SUBMISSION.md`](../../docs/PRESENTER_BRIDGE_MICROSOFT_STORE_SUBMISSION.md)
-are authoritative for version 1 distribution.
+distributed. This Store README is authoritative for version 1 distribution.
 
 ## Partner Center submission input
 

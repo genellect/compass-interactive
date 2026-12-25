@@ -2,55 +2,23 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Interactive: start browser development",
+      "label": "Start development",
       "type": "shell",
-      "command": "npm run dev:cloud",
-      "isBackground": true,
+      "command": "npm run dev",
       "problemMatcher": [],
-      "presentation": {
-        "panel": "dedicated",
-        "reveal": "always"
-      }
+      "isBackground": true
     },
     {
-      "label": "Interactive: start isolated local Supabase",
+      "label": "Run unit tests",
       "type": "shell",
-      "command": "bash .devcontainer/start-local-supabase.sh",
-      "problemMatcher": [],
-      "presentation": {
-        "panel": "dedicated",
-        "reveal": "always"
-      }
+      "command": "npm test",
+      "problemMatcher": []
     },
     {
-      "label": "Interactive: run non-live regression",
+      "label": "Run demo E2E",
       "type": "shell",
-      "command": "npm run cloud:check",
-      "problemMatcher": [],
-      "presentation": {
-        "panel": "dedicated",
-        "reveal": "always"
-      }
-    },
-    {
-      "label": "Interactive: verify development environment",
-      "type": "shell",
-      "command": "npm run dev:doctor",
-      "problemMatcher": [],
-      "presentation": {
-        "panel": "dedicated",
-        "reveal": "always"
-      }
-    },
-    {
-      "label": "Interactive: run demo browser E2E",
-      "type": "shell",
-      "command": "npm run test:e2e:demo",
-      "problemMatcher": [],
-      "presentation": {
-        "panel": "dedicated",
-        "reveal": "always"
-      }
+      "command": "npm run test:e2e",
+      "problemMatcher": []
     }
   ]
 }

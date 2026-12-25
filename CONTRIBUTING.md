@@ -17,35 +17,27 @@ This repository does not provide access to hosted environments, production
 data, credentials, paid providers, or private lecture content. Public issue and
 pull-request content must be safe to disclose.
 
-## Development boundary
-
-Create a focused branch from the current default branch and use the committed
-Node.js version and lockfile:
+## Development
 
 ```bash
 npm ci
-npm run cloud:check
+npm run dev
 ```
 
-The `/demo` route and the local Supabase stack are the supported verification
-surfaces. Do not target a hosted COMPASS Interactive environment, trigger paid
-AI operations, publish assets, or deploy infrastructure unless a maintainer has
-given explicit authorization for that exact external action.
+Work against `/demo` or a local Supabase stack. Do not target a hosted COMPASS
+Interactive environment, trigger paid AI operations, publish assets or deploy
+without a maintainer's explicit authorization for that action.
 
-For a smaller change, run the relevant subset and record every omitted gate:
+Before opening a pull request, run:
 
 ```bash
-npm run security:secrets
 npm run typecheck
-npm run typecheck:e2e
 npm run lint
-npm run test:ci:nonlive
-npm run build
+npm test
+npm run test:e2e
 ```
 
-UI changes should include the applicable Playwright demo coverage. Database,
-RLS, Edge Function, Worker, or native Presenter changes must follow the gate
-mapping in [`docs/GATE_ROUTING.md`](docs/GATE_ROUTING.md).
+Database changes also need `npm run test:db`.
 
 ## Pull-request requirements
 
@@ -54,7 +46,7 @@ A contribution must:
 - have one clear purpose and avoid unrelated refactoring;
 - preserve authentication, authorization, RLS, lifecycle, cost, privacy, and
   environment boundaries;
-- include tests or explain precisely why a named gate was not executed;
+- include tests, or explain why they are not needed;
 - contain no secret, token, PIN, personal data, private lecture material,
   production trace, database dump, or generated credential-bearing artifact;
 - identify every reused, generated, or materially AI-assisted work and the
@@ -62,10 +54,6 @@ A contribution must:
 - update [`docs/ASSET_PROVENANCE.md`](docs/ASSET_PROVENANCE.md) for changed
   media, documents, icons, fonts, logos, or other visual assets; and
 - retain all license, notice, attribution, and source-available markings.
-
-Use the repository pull-request template and record actual results as `PASS`,
-`FAIL`, or `not executed` with a reason. Do not represent a local, mocked, or
-default-OFF result as hosted or production verification.
 
 ## Contributor License Agreement
 
